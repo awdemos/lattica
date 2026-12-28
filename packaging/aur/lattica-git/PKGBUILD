@@ -1,0 +1,53 @@
+# Maintainer: Lattica Contributors <security@lattica.invalid>
+# VCS package: builds the latest git checkout with cargo.
+
+pkgname=lattica-git
+pkgver=0.1.0.r0.g0000000
+pkgrel=1
+pkgdesc="Post-quantum secure distributed model quantization pipeline (git)"
+arch=('x86_64' 'aarch64')
+url="https://github.com/awdemos/lattica"
+license=('custom:MITNCOAI-1.0')
+depends=('gcc-libs')
+makedepends=('cargo')
+conflicts=('lattica')
+provides=('lattica')
+options=('!debug' '!strip' '!lto')
+source=("git+https://github.com/awdemos/lattica.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd lattica
+  git describe --long --tags 2>/dev/null | sed 's/^v//;s/-/.r/;s/-/./g' ||
+    printf 'r%s.g%s\n' "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  cd lattica
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR=target
+  cargo build --release --locked \
+    -p lattica-cli -p lattica-server -p lattica-worker
+}
+
+check() {
+  cd lattica
+  export RUSTUP_TOOLCHAIN=stable
+  cargo test --release --locked \
+    -p lattica-cli -p lattica-server -p lattica-worker
+}
+
+package() {
+  cd lattica
+
+  install -Dm755 "target/release/lattica" "$pkgdir/usr/bin/lattica"
+  install -Dm755 "target/release/lattica-server" "$pkgdir/usr/bin/lattica-server"
+  install -Dm755 "target/release/lattica-worker" "$pkgdir/usr/bin/lattica-worker"
+
+  install -Dm644 packaging/systemd/lattica-worker.service \
+    "$pkgdir/usr/lib/systemd/user/lattica-worker.service"
+  install -Dm644 packaging/systemd/lattica-server.service \
+    "$pkgdir/usr/lib/systemd/user/lattica-server.service"
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

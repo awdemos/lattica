@@ -1,0 +1,28 @@
+# User unit for the Lattica coordinator server.
+#
+# To change the bind address, database, or store location:
+#   systemctl --user edit lattica-server.service
+# then override ExecStart accordingly (clear it with an empty
+# ExecStart= line first).
+#
+# Enable with:
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now lattica-server.service
+
+[Unit]
+Description=Lattica coordinator server
+Documentation=https://github.com/awdemos/lattica
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/lattica-server --bind 127.0.0.1:8484 --store-dir %h/.local/share/lattica/store --database-url sqlite:%h/.local/share/lattica/lattica.db
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=false
+
+[Install]
+WantedBy=default.target

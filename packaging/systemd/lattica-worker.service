@@ -1,0 +1,30 @@
+# User unit for a Lattica quantization worker.
+#
+# To point this worker at your own coordinator (or override any setting):
+#   systemctl --user edit lattica-worker
+# then set, for example:
+#   [Service]
+#   ExecStart=
+#   ExecStart=/usr/bin/lattica worker --coordinator https://coordinator.example.com --key-file %h/.local/share/lattica/worker-key.json --label %H
+#
+# Enable with:
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now lattica-worker.service
+
+[Unit]
+Description=Lattica quantization worker
+Documentation=https://github.com/awdemos/lattica
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/lattica worker --coordinator https://lattica.example.invalid --key-file %h/.local/share/lattica/worker-key.json --label %H
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=false
+
+[Install]
+WantedBy=default.target

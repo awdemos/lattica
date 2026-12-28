@@ -1,0 +1,38 @@
+[package]
+name = "lattica-worker"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "lattica-worker"
+path = "src/main.rs"
+
+[dependencies]
+lattica-core.workspace = true
+lattica-crypto.workspace = true
+lattica-compute.workspace = true
+lattica-quant.workspace = true
+lattica-proto.workspace = true
+clap.workspace = true
+hex.workspace = true
+reqwest.workspace = true
+rustls.workspace = true
+rustls-native-certs = "0.8"
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+axum.workspace = true
+rcgen.workspace = true
+rustls-pki-types.workspace = true
+
+[lints]
+workspace = true

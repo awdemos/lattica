@@ -1,0 +1,63 @@
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license-file = "LICENSE"
+repository = "https://github.com/awdemos/lattica"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[workspace.lints.clippy]
+all = "warn"
+
+[workspace.dependencies]
+lattica-core = { path = "crates/lattica-core", version = "0.1.0" }
+lattica-crypto = { path = "crates/lattica-crypto", version = "0.1.0" }
+lattica-proto = { path = "crates/lattica-proto", version = "0.1.0" }
+lattica-compute = { path = "crates/lattica-compute", version = "0.1.0" }
+lattica-quant = { path = "crates/lattica-quant", version = "0.1.0" }
+lattica-server = { path = "crates/lattica-server", version = "0.1.0" }
+lattica-worker = { path = "crates/lattica-worker", version = "0.1.0" }
+
+aes-gcm = "0.10"
+anyhow = "1"
+axum = { version = "0.8", features = ["macros"] }
+postcard = { version = "1.1.3", default-features = false, features = ["alloc"] }
+blake3 = "1"
+chacha20poly1305 = "0.11"
+clap = { version = "4", features = ["derive"] }
+ed25519-dalek = "3.0"
+hex = "0.4"
+hmac = "0.12"
+ml-dsa = "0.1.3"
+ml-kem = { version = "0.3.4", features = ["getrandom"] }
+rand = "0.8"
+rcgen = "0.13"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls-manual-roots-no-provider"] }
+rustls = { version = "0.23.49", default-features = false, features = ["aws_lc_rs", "std"] }
+rustls-pki-types = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+sha3 = "0.12"
+slh-dsa = "0.2.0"
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls-aws-lc-rs", "sqlite", "postgres", "any"] }
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tokio-rustls = "0.26"
+tower-http = { version = "0.6", features = ["trace", "cors", "limit", "fs"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+utoipa = { version = "5.4", features = ["axum_extras", "preserve_order"] }
+uuid = { version = "1", features = ["v4", "v7", "serde"] }
+xxhash-rust = { version = "0.8", features = ["xxh64"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

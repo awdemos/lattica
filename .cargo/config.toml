@@ -1,0 +1,3 @@
+# managed-by: awdemos-cargo-target-provision
+[build]
+target-dir = "/home/a/.cargo-targets/targets/lattica/main/target"

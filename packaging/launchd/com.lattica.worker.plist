@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Lattica worker LaunchAgent.
+
+  Customize before loading:
+    1. Replace /Users/PLACEHOLDER with your macOS home directory, e.g.
+       /Users/alice/.lattica/worker-key.json
+    2. Replace https://coordinator.example.com with your coordinator URL.
+
+  Install and run:
+    cp com.lattica.worker.plist ~/Library/LaunchAgents/
+    launchctl load ~/Library/LaunchAgents/com.lattica.worker.plist
+
+  Log files land in /tmp as noted below. To relocate them, edit
+  StandardOutPath and StandardErrorPath and reload the agent.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.lattica.worker</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/lattica</string>
+        <string>worker</string>
+        <string>--coordinator</string>
+        <string>https://coordinator.example.com</string>
+        <string>--key-file</string>
+        <string>/Users/PLACEHOLDER/.lattica/worker-key.json</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>/tmp/lattica-worker.out.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/lattica-worker.err.log</string>
+</dict>
+</plist>

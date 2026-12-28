@@ -1,0 +1,58 @@
+# nfpm configuration for prebuilt Lattica packages.
+#
+# This file is meant to be rendered by scripts/package.sh: it substitutes
+# ${VERSION}, ${ARCH} (deb: amd64/arm64, rpm: x86_64/aarch64), and
+# ${STAGE} (directory holding the prebuilt bin/ and license files, i.e.
+# dist/stage/<triple>). If you run nfpm by hand, export those variables
+# first, e.g.:
+#   VERSION=0.1.0 ARCH=amd64 STAGE=dist/stage/x86_64-unknown-linux-gnu \
+#     envsubst < packaging/nfpm/nfpm.yaml | nfpm package --packager deb
+#
+# Note on arch mapping: nfpm expects the target-native arch value in
+# `arch`. scripts/package.sh maps rust triples (x86_64 -> amd64/x86_64,
+# aarch64 -> arm64/aarch64) and also passes NFPM_ARCH through when the
+# packager honors it.
+
+name: lattica
+arch: ${ARCH}
+version: ${VERSION}
+maintainer: Lattica Contributors <security@lattica.invalid>
+description: |
+  Post-quantum secure distributed model quantization pipeline.
+  Installs the lattica CLI, lattica-server coordinator, and
+  lattica-worker quantization worker plus systemd user units.
+license: "MITNCOAI-1.0"
+
+contents:
+  - src: ${STAGE}/bin/lattica
+    dst: /usr/bin/lattica
+    file_info:
+      mode: 0755
+  - src: ${STAGE}/bin/lattica-server
+    dst: /usr/bin/lattica-server
+    file_info:
+      mode: 0755
+  - src: ${STAGE}/bin/lattica-worker
+    dst: /usr/bin/lattica-worker
+    file_info:
+      mode: 0755
+  - src: ${STAGE}/systemd/lattica-worker.service
+    dst: /usr/lib/systemd/user/lattica-worker.service
+    file_info:
+      mode: 0644
+  - src: ${STAGE}/systemd/lattica-server.service
+    dst: /usr/lib/systemd/user/lattica-server.service
+    file_info:
+      mode: 0644
+  - src: ${STAGE}/LICENSE
+    dst: /usr/share/licenses/lattica/LICENSE
+    file_info:
+      mode: 0644
+    file_info:
+      mode: 0644
+
+overrides:
+  # scripts/package.sh rewrites arch to the packager-native value
+  # (deb: amd64/arm64, rpm: x86_64/aarch64) before invoking nfpm.
+  rpm:
+    group: Applications/Productivity

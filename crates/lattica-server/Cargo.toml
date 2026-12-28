@@ -1,0 +1,41 @@
+[package]
+name = "lattica-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "lattica-server"
+path = "src/main.rs"
+
+[dependencies]
+axum.workspace = true
+blake3.workspace = true
+clap.workspace = true
+hex.workspace = true
+lattica-core.workspace = true
+lattica-crypto.workspace = true
+lattica-proto.workspace = true
+lattica-quant.workspace = true
+rand.workspace = true
+serde.workspace = true
+# float_roundtrip keeps f64 audit values bit-exact across JSON so clients
+# can re-verify attestation signatures byte-for-byte.
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+sha2.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+lattica-compute.workspace = true
+reqwest.workspace = true
+
+[lints]
+workspace = true

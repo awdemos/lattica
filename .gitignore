@@ -1,0 +1,28 @@
+# Build artifacts
+/target/
+
+# Local state and data
+*.sqlite*
+lattica.db*
+lattica-store/
+lattica-data/
+
+# Worker identity material (never commit)
+lattica-worker-key.json
+
+# Release packaging output
+demo-release/
+/dist/
+*.tar.*
+*.deb
+*.rpm
+.dagger/
+
+# Generated trees from package builds (makepkg src/ and nfpm workdirs);
+# tracked packaging sources live elsewhere under packaging/ and stay tracked
+packaging/**/pkg/
+packaging/**/src/
+__pycache__/
+*.pyc
+
+.loops-and-graphs/

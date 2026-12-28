@@ -1,0 +1,36 @@
+[package]
+name = "lattica-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license-file.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "lattica"
+path = "src/main.rs"
+
+[dependencies]
+lattica-core.workspace = true
+lattica-crypto.workspace = true
+lattica-proto.workspace = true
+lattica-compute.workspace = true
+lattica-quant.workspace = true
+lattica-server.workspace = true
+lattica-worker.workspace = true
+axum.workspace = true
+tokio.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+blake3.workspace = true
+sha2.workspace = true
+hex.workspace = true
+rand.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true
