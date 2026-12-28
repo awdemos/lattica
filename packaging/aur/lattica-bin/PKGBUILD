@@ -1,7 +1,5 @@
-# Maintainer: Lattica Contributors <security@lattica.invalid>
-# Prebuilt binary package. Replace the SKIP checksums with the real
-# sha256sums published alongside each GitHub release before submitting
-# to AUR; makepkg will refuse "SKIP" values in --check / AUR builds.
+# Maintainer: Andrew White <awdemos@users.noreply.github.com>
+# Prebuilt binary package for Lattica. Checksums verified from GitHub Release v0.1.0.
 
 pkgname=lattica-bin
 pkgver=0.1.0
@@ -14,7 +12,7 @@ depends=('gcc-libs')
 options=('!debug' '!strip')
 
 source_x86_64=("https://github.com/awdemos/lattica/releases/download/v${pkgver}/lattica-${pkgver}-x86_64-unknown-linux-gnu.tar.gz")
-sha256sums_x86_64=('SKIP')
+sha256sums_x86_64=('93a927f7f8ec78f485ab8d25422293811dd805fa570cc0c35775d92c252b7a74')
 
 
 package() {
