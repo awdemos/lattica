@@ -99,6 +99,22 @@ Additional properties:
 
 Shard container format: ASCII magic `LATSHRD1`, followed by records of `[u64 LE frame_length][postcard ShardRecord bytes]`. Shard records hold **unsigned deterministic model data only** (unit ID, shape, width, codebook/chunk IDs, codes, scales, index), so shard files and the manifest BLAKE3 Merkle root are **byte-identical across independent runs and worker key sets**. Worker signatures and key IDs live in `receipts.json` as `PieceReceipt` entries, one per manifest variant, bound by `receipts_sha256` inside the ML-DSA-87 signed release attestation. `ManifestVariant.byte_offset` points to the frame length prefix and `byte_length` is the full frame length (including the 8-byte prefix). `Manifest::select(budget_bpw)` picks the largest variant within budget per group and explicitly reports any single-width fallback groups in `SelectedManifest::over_budget_units`.
 
+## Install
+
+Prebuilt signed release artifacts (including `SHA256SUMS` and MITNCOAI-1.0 `LICENSE`) are published on the [GitHub Releases page](https://github.com/awdemos/lattica/releases):
+
+```bash
+curl -LO https://github.com/awdemos/lattica/releases/download/v0.1.0/lattica-0.1.0-x86_64-unknown-linux-gnu.tar.gz
+curl -LO https://github.com/awdemos/lattica/releases/download/v0.1.0/SHA256SUMS
+sha256sum -c SHA256SUMS
+tar -xzf lattica-0.1.0-x86_64-unknown-linux-gnu.tar.gz
+sudo install -Dm755 lattica-0.1.0-x86_64-unknown-linux-gnu/bin/{lattica,lattica-server,lattica-worker} /usr/local/bin/
+```
+
+- Arch Linux: `packaging/aur/lattica-bin` (pinned binary release checksums) or `packaging/aur/lattica-git` (builds from source).
+- Homebrew: `packaging/homebrew/lattica.rb` (source build from the release source archive).
+- `.deb` / `.rpm`: `./scripts/package.sh --target x86_64-unknown-linux-gnu --out dist --packages` (requires `nfpm`).
+
 ## Quickstart
 
 Requirements: Rust 1.88+ (edition 2024), Cargo, and a C compiler for `aws-lc-sys` and bundled SQLite. The default build needs **no CUDA toolkit**.

@@ -5,7 +5,7 @@
 # then set, for example:
 #   [Service]
 #   ExecStart=
-#   ExecStart=/usr/bin/lattica worker --coordinator https://coordinator.example.com --key-file %h/.local/share/lattica/worker-key.json --label %H
+#   ExecStart=/usr/bin/lattica worker --coordinator http://127.0.0.1:8484 --allow-insecure-loopback --key-file %h/.local/share/lattica/worker-key.json --label %H
 #
 # Enable with:
 #   systemctl --user daemon-reload
@@ -18,7 +18,7 @@ After=network-online.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/lattica worker --coordinator https://lattica.example.invalid --key-file %h/.local/share/lattica/worker-key.json --label %H
+ExecStart=/usr/bin/lattica worker --coordinator http://127.0.0.1:8484 --allow-insecure-loopback --key-file %h/.local/share/lattica/worker-key.json --label %H
 Restart=on-failure
 RestartSec=5s
 NoNewPrivileges=yes

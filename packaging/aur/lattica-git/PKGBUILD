@@ -1,4 +1,4 @@
-# Maintainer: Lattica Contributors <security@lattica.invalid>
+# Maintainer: Andrew White <awdemos@users.noreply.github.com>
 # VCS package: builds the latest git checkout with cargo.
 
 pkgname=lattica-git

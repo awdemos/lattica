@@ -16,7 +16,7 @@
 name: lattica
 arch: ${ARCH}
 version: ${VERSION}
-maintainer: Lattica Contributors <security@lattica.invalid>
+maintainer: Andrew White <awdemos@users.noreply.github.com>
 description: |
   Post-quantum secure distributed model quantization pipeline.
   Installs the lattica CLI, lattica-server coordinator, and
