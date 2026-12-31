@@ -1,5 +1,7 @@
 # Lattica
 
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/awdemos)
+
 [![License: MITNCOAI-1.0](https://img.shields.io/badge/License-MITNCOAI--1.0-red.svg)](LICENSE)
 
 **Post-quantum-secure distributed model quantization and verifiable weight releases.**
